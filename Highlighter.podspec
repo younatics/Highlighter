@@ -8,7 +8,7 @@
 
 Pod::Spec.new do |s|
   s.name             = 'Highlighter'
-  s.version          = '2.1.1'
+  s.version          = '2.1.2'
   s.summary          = 'Highlight whatever you want! (Swift 6)'
 
   s.description      = <<-DESC

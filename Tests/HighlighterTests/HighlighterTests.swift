@@ -41,6 +41,21 @@ final class HighlighterTests: XCTestCase {
         XCTAssertEqual(result.string, origin)
     }
 
+    func testEachOccurrenceKeepsItsOwnTextAndPosition() {
+        // Matching is case-insensitive, so every match must be rebuilt from its own range.
+        let origin = "String string STRING end"
+        let result = NSAttributedString.highlight(
+            ranges: origin.ranges(of: "string"),
+            at: "string",
+            in: origin,
+            normal: [.foregroundColor: UIColor.black],
+            highlight: [.foregroundColor: UIColor.red]
+        )
+        XCTAssertEqual(result.string, origin)
+        XCTAssertEqual(result.attribute(.foregroundColor, at: 0, effectiveRange: nil) as? UIColor, .red)
+        XCTAssertEqual(result.attribute(.foregroundColor, at: 6, effectiveRange: nil) as? UIColor, .black)
+    }
+
     func testNonMatchingOrEmptyQueryResetsToNormalAttributes() {
         let label = UILabel()
         label.text = "hello world"
