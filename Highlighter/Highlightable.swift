@@ -14,13 +14,26 @@ public protocol Highlightable: AnyObject {
     var attributedTextValue: NSAttributedString? { get set }
 
     func highlight(text: String, normal normalAttributes: [NSAttributedString.Key : Any]?, highlight highlightAttributes: [NSAttributedString.Key : Any]?)
+    func highlight(texts: [String], normal normalAttributes: [NSAttributedString.Key : Any]?, highlight highlightAttributes: [NSAttributedString.Key : Any]?)
 }
 
 extension Highlightable {
     public func highlight(text: String, normal normalAttributes: [NSAttributedString.Key : Any]?, highlight highlightAttributes: [NSAttributedString.Key : Any]?) {
+        highlight(texts: [text], normal: normalAttributes, highlight: highlightAttributes)
+    }
+
+    /// Highlights every occurrence of every word. Matches that overlap or touch become one highlighted run.
+    public func highlight(texts: [String], normal normalAttributes: [NSAttributedString.Key : Any]?, highlight highlightAttributes: [NSAttributedString.Key : Any]?) {
         guard let inputText = self.textValue else { return }
 
-        let highlightRanges = inputText.ranges(of: text)
+        var highlightRanges: [Range<String.Index>] = []
+        for range in texts.flatMap({ inputText.ranges(of: $0) }).sorted(by: { $0.lowerBound < $1.lowerBound }) {
+            if let last = highlightRanges.last, range.lowerBound <= last.upperBound {
+                highlightRanges[highlightRanges.count - 1] = last.lowerBound..<max(last.upperBound, range.upperBound)
+            } else {
+                highlightRanges.append(range)
+            }
+        }
 
         guard !highlightRanges.isEmpty else {
             // Nothing matches (or the query is empty): show the text with the normal attributes
@@ -31,7 +44,7 @@ extension Highlightable {
 
         self.attributedTextValue = NSAttributedString.highlight(
             ranges: highlightRanges,
-            at: text,
+            at: texts.joined(separator: " "),
             in: inputText,
             normal: normalAttributes,
             highlight: highlightAttributes

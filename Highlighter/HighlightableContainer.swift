@@ -28,6 +28,14 @@ extension HighlightableContainer {
             .filter { return type == nil || Swift.type(of: $0) == type }
             .forEach { $0.highlight(text: text, normal: normalAttributes, highlight: highlightAttributes) }
     }
+
+    /// Search any child `Highlightable`s and highlight every occurrence of every word in `texts`.
+    public func highlight(texts: [String], normal normalAttributes: [NSAttributedString.Key : Any]?, highlight highlightAttributes: [NSAttributedString.Key : Any]?, type: Highlightable.Type? = nil) {
+        Mirror(reflecting: self).children
+            .compactMap { $0.value as? Highlightable }
+            .filter { return type == nil || Swift.type(of: $0) == type }
+            .forEach { $0.highlight(texts: texts, normal: normalAttributes, highlight: highlightAttributes) }
+    }
 }
 
 extension UIView: HighlightableContainer { }

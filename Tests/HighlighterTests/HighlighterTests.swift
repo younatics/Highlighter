@@ -56,6 +56,29 @@ final class HighlighterTests: XCTestCase {
         XCTAssertEqual(result.attribute(.foregroundColor, at: 6, effectiveRange: nil) as? UIColor, .black)
     }
 
+    func testSeveralWordsAreHighlightedAndOverlapsMerge() {
+        let normal: [NSAttributedString.Key: Any] = [.foregroundColor: UIColor.black]
+        let highlight: [NSAttributedString.Key: Any] = [.foregroundColor: UIColor.red]
+        func color(_ label: UILabel, _ index: Int) -> UIColor? {
+            label.attributedTextValue?.attribute(.foregroundColor, at: index, effectiveRange: nil) as? UIColor
+        }
+
+        let label = UILabel()
+        label.text = "red green blue"
+        label.highlight(texts: ["blue", "red", "re"], normal: normal, highlight: highlight)
+        XCTAssertEqual(label.attributedTextValue?.string, "red green blue")
+        XCTAssertEqual(color(label, 0), .red)
+        XCTAssertEqual(color(label, 4), .black)
+        XCTAssertEqual(color(label, 5), .red, "the \"re\" inside \"green\"")
+        XCTAssertEqual(color(label, 10), .red)
+
+        label.text = "abcd!"
+        label.highlight(texts: ["abc", "bcd"], normal: normal, highlight: highlight)
+        XCTAssertEqual(label.attributedTextValue?.string, "abcd!")
+        XCTAssertEqual(color(label, 3), .red)
+        XCTAssertEqual(color(label, 4), .black)
+    }
+
     func testNonMatchingOrEmptyQueryResetsToNormalAttributes() {
         let label = UILabel()
         label.text = "hello world"

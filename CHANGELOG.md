@@ -1,4 +1,8 @@
 # Updates
+## [v2.2.0](https://github.com/younatics/Highlighter/releases/tag/2.2.0)
+* Add `highlight(texts:normal:highlight:)` on `Highlightable` and on containers: every occurrence of every word is highlighted, and matches that overlap become one run (#8)
+* CocoaPods packaging is removed; install with Swift Package Manager (2.1.1 is the last version on CocoaPods trunk)
+
 ## [v2.1.2](https://github.com/younatics/Highlighter/releases/tag/2.1.2)
 * Fix text with several matches showing the wrong occurrence: each match now keeps its own casing and position (#13, #14)
 
