@@ -1,8 +1,7 @@
 # Highlighter
 [![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/vsouza/awesome-ios)
 [![Swift Package Manager](https://img.shields.io/badge/Swift_Package_Manager-compatible-brightgreen.svg?style=flat)](https://github.com/younatics/Highlighter/blob/master/Package.swift)
-[![CocoaPods](https://img.shields.io/cocoapods/v/Highlighter.svg?style=flat)](https://cocoapods.org/pods/Highlighter)
-[![Platform](https://img.shields.io/badge/platform-iOS%2013%2B-blue.svg?style=flat)](https://github.com/younatics/Highlighter/blob/master/Package.swift)
+[![Platform](https://img.shields.io/badge/platform-iOS%2015%2B-blue.svg?style=flat)](https://github.com/younatics/Highlighter/blob/master/Package.swift)
 [![Swift 6](https://img.shields.io/badge/Swift-6.0-orange.svg?style=flat)](https://www.swift.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat)](https://github.com/younatics/Highlighter/blob/master/LICENSE)
 
@@ -17,7 +16,7 @@ See [CHANGELOG](https://github.com/younatics/Highlighter/blob/master/CHANGELOG.m
 
 ## Requirements
 
-`Highlighter` requires Swift 6.0 (swift-tools-version 6.0) and iOS 15.0 or later. It supports Swift Package Manager and CocoaPods.
+`Highlighter` requires Swift 6.0 (swift-tools-version 6.0) and iOS 15.0 or later. Install it with Swift Package Manager.
 
 ## Installation
 
@@ -35,15 +34,6 @@ Or add it to your `Package.swift`:
 dependencies: [
     .package(url: "https://github.com/younatics/Highlighter.git", from: "2.0.0")
 ]
-```
-
-### CocoaPods
-
-Highlighter is available through [CocoaPods](http://cocoapods.org). To install
-it, simply add the following line to your Podfile:
-
-```ruby
-pod 'Highlighter', '2.0.0'
 ```
 
 ## Usage
